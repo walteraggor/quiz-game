@@ -14,6 +14,11 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         # The oldest version the README promises, and the newest.
         python-version: ["3.8", "3.13"]
+        # GitHub's newest Linux machines no longer offer Python 3.8,
+        # so 3.8 is tested on Windows only.
+        exclude:
+          - os: ubuntu-latest
+            python-version: "3.8"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
